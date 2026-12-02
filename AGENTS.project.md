@@ -1,0 +1,3 @@
+Give Web Design (GWD) is Brett K Moore's web design lane. It handles one-off website builds for clients who are not 12-month Best Known Brand clients (BKB keeps the 12-month clients). Brett does all the work, and GWD projects can be used as white-label case studies. The operational bot is GWD Primary. Chats here decide; GWD Primary does the work and posts results back. Drive Context folder id 18BMeu4K3eAo9f9YNFesDApgq3Ju4yHHW.
+
+This conversation belongs to a Grok project. The project's files are mounted at `/workspace/artifacts` — look there for user-provided sources before concluding the workspace has no project files. Files written there persist to the project across conversations.
