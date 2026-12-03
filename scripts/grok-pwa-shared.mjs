@@ -398,6 +398,41 @@ export function stripShareMetaTags(html) {
   });
 }
 
+function metaAttrKeys(html) {
+  const keys = [];
+  for (const tag of String(html).match(/<meta\b[^>]*>/gi) || []) {
+    const property = tag.match(/\bproperty\s*=\s*["']([^"']+)["']/i);
+    const name = tag.match(/\bname\s*=\s*["']([^"']+)["']/i);
+    if (property) keys.push(`property:${property[1].toLowerCase()}`);
+    if (name) keys.push(`name:${name[1].toLowerCase()}`);
+  }
+  return keys;
+}
+
+/** App-authored share tags. When the document already has exactly one of each, leave them. */
+const APP_SHARE_TAGS = [
+  "property:og:title",
+  "property:og:description",
+  "property:og:url",
+  "property:og:type",
+  "property:og:site_name",
+  "property:og:image",
+  "property:og:image:width",
+  "property:og:image:height",
+  "property:og:image:alt",
+  "name:twitter:card",
+  "name:twitter:title",
+  "name:twitter:description",
+  "name:twitter:image",
+];
+
+export function hasCompleteAppShareTags(html) {
+  const counts = {};
+  for (const key of metaAttrKeys(html)) counts[key] = (counts[key] || 0) + 1;
+  if (!APP_SHARE_TAGS.every((key) => counts[key] === 1)) return false;
+  return String(html).includes("https://jcecs-com.vercel.app/og/jcecs-og-1200x630.jpg");
+}
+
 function insertAfterHeadOpen(html, snippet) {
   if (/<head\b[^>]*>/i.test(html)) {
     return html.replace(/<head\b[^>]*>/i, (open) => `${open}${snippet}`);
@@ -445,7 +480,8 @@ export function injectGrokPwaHead(html, ctx = {}) {
     host,
     documentTitle,
   );
-  let next = stripShareMetaTags(html);
+  const keepShare = hasCompleteAppShareTags(html);
+  let next = keepShare ? html : stripShareMetaTags(html);
   if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
 
   const missing = grokPwaHeadTags(appName)
@@ -456,10 +492,12 @@ export function injectGrokPwaHead(html, ctx = {}) {
     })
     .map(([, tag]) => tag);
 
-  next = insertAfterHeadOpen(
-    next,
-    grokOgHeadTags({ host, appName, site, documentTitle, cwd }).join(""),
-  );
+  if (!keepShare) {
+    next = insertAfterHeadOpen(
+      next,
+      grokOgHeadTags({ host, appName, site, documentTitle, cwd }).join(""),
+    );
+  }
 
   if (readGrokExtensionsEnabled() && !next.includes("/grok-app-builder/extensions.js")) {
     missing.push(...grokExtensionsHeadTags(projectId));

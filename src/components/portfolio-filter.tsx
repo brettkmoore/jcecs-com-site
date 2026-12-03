@@ -13,6 +13,7 @@ import {
   poolPhotos,
   storagePhotos,
 } from "@/lib/site";
+import thumbVariants from "@/generated/thumbs.json";
 
 const groups = [
   { id: "all", label: "All", files: allPhotos },
@@ -28,6 +29,12 @@ const groups = [
 ] as const;
 
 const thumbSizes = "(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1100px) 33vw, 25vw";
+
+function thumbSrcSet(file: string) {
+  const variants = (thumbVariants as Record<string, { file: string; w: number }[]>)[file];
+  if (!variants?.length) return undefined;
+  return variants.map((item) => `${media(item.file)} ${item.w}w`).join(", ");
+}
 
 export function PortfolioFilter({ initial = "all", limit }: { initial?: string; limit?: number }) {
   const [filter, setFilter] = useState(initial);
@@ -83,9 +90,10 @@ export function PortfolioFilter({ initial = "all", limit }: { initial?: string; 
           <button key={file} type="button" onClick={() => setOpen(index)}>
             <img
               src={media(file)}
+              srcSet={thumbSrcSet(file)}
               alt={photoLabel(file)}
-              width={1600}
-              height={1067}
+              width={3}
+              height={2}
               loading="lazy"
               decoding="async"
               sizes={thumbSizes}
@@ -145,8 +153,6 @@ export function PortfolioFilter({ initial = "all", limit }: { initial?: string; 
           <img
             src={media(files[open])}
             alt={photoLabel(files[open])}
-            width={1600}
-            height={1067}
             decoding="async"
             onClick={(event) => event.stopPropagation()}
           />

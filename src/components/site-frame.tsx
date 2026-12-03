@@ -22,14 +22,38 @@ export function SiteFrame({ children, home }: { children: ReactNode; home?: bool
   }, [path]);
 
   useEffect(() => {
-    document.body.classList.toggle("menu-open", open);
-    if (open) {
-      menuRef.current?.querySelector("a")?.focus();
-    } else if (wasOpen.current) {
-      toggleRef.current?.focus();
+    const root = document.documentElement;
+    const body = document.body;
+    if (!open) {
+      if (wasOpen.current) {
+        wasOpen.current = false;
+        toggleRef.current?.focus();
+      }
+      return;
     }
-    wasOpen.current = open;
-    return () => document.body.classList.remove("menu-open");
+    const scrollY = window.scrollY;
+    body.dataset.menuScroll = String(scrollY);
+    root.classList.add("menu-open");
+    body.classList.add("menu-open");
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    wasOpen.current = true;
+    menuRef.current?.querySelector("a")?.focus();
+    return () => {
+      const y = Number(body.dataset.menuScroll || "0");
+      root.classList.remove("menu-open");
+      body.classList.remove("menu-open");
+      body.style.position = "";
+      body.style.top = "";
+      body.style.left = "";
+      body.style.right = "";
+      body.style.width = "";
+      delete body.dataset.menuScroll;
+      window.scrollTo(0, y);
+    };
   }, [open]);
 
   useEffect(() => {

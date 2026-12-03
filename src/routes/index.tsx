@@ -88,8 +88,8 @@ function Home() {
         <img
           src={media(servicePhotos.remodel)}
           alt={photoLabel(servicePhotos.remodel)}
-          width={1600}
-          height={1067}
+          width={3}
+          height={2}
           loading="lazy"
           decoding="async"
           sizes="(max-width: 900px) 100vw, 50vw"
@@ -106,8 +106,8 @@ function Home() {
             <img
               src={media(servicePhotos.custom)}
               alt={photoLabel(servicePhotos.custom)}
-              width={1600}
-              height={1067}
+              width={3}
+              height={2}
               loading="lazy"
               decoding="async"
               sizes="(max-width: 900px) 100vw, 50vw"
@@ -121,8 +121,8 @@ function Home() {
             <img
               src={media(pageBanners.remodel)}
               alt={photoLabel(pageBanners.remodel)}
-              width={1600}
-              height={1067}
+              width={3}
+              height={2}
               loading="lazy"
               decoding="async"
               sizes="(max-width: 900px) 100vw, 33vw"
@@ -136,8 +136,8 @@ function Home() {
             <img
               src={media(servicePhotos.bath)}
               alt={photoLabel(servicePhotos.bath)}
-              width={1600}
-              height={1067}
+              width={3}
+              height={2}
               loading="lazy"
               decoding="async"
               sizes="(max-width: 900px) 100vw, 33vw"

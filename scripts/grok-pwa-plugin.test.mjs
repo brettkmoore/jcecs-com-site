@@ -423,6 +423,41 @@ test("does not duplicate the extensions script", () => {
   assert.equal(twice.split("extensions.js").length - 1, 1);
 });
 
+test("keeps a complete app share-tag set instead of injecting a second title", () => {
+  const image = "https://jcecs-com.vercel.app/og/jcecs-og-1200x630.jpg";
+  const tags = [
+    '<meta property="og:title" content="Work – JC Enterprises">',
+    '<meta property="og:description" content="Seattle builder">',
+    '<meta property="og:url" content="https://jcecs-com.vercel.app/jc-gallery">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="JC Enterprises">',
+    `<meta property="og:image" content="${image}">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta property="og:image:alt" content="Curved stone stair">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:title" content="Work – JC Enterprises">',
+    '<meta name="twitter:description" content="Seattle builder">',
+    `<meta name="twitter:image" content="${image}">`,
+  ].join("");
+  const html = `<html><head><title>Work – JC Enterprises</title>${tags}</head></html>`;
+  const out = injectGrokPwaHead(html, {
+    host: "jcecs-com.vercel.app",
+    site: { title: "JC Enterprises Construction", card: "custom" },
+  });
+  assert.equal(out.split('property="og:title"').length - 1, 1);
+  assert.match(out, /property="og:title" content="Work – JC Enterprises"/);
+  assert.doesNotMatch(out, /property="og:title" content="JC Enterprises Construction"/);
+  assert.equal((out.match(/property="og:image" content=/g) || []).length, 1);
+  assert.equal((out.match(/name="twitter:image" content=/g) || []).length, 1);
+  assert.equal(out.split('name="twitter:card"').length - 1, 1);
+  const twice = injectGrokPwaHead(out, {
+    host: "jcecs-com.vercel.app",
+    site: { title: "JC Enterprises Construction", card: "custom" },
+  });
+  assert.equal(out, twice);
+});
+
 test("is idempotent", () => {
   const once = injectGrokPwaHead("<html><head></head></html>");
   const twice = injectGrokPwaHead(once);
