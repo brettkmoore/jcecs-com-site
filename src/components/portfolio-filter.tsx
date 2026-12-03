@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   allPhotos,
   bathroomPhotos,
@@ -27,14 +27,40 @@ const groups = [
   { id: "home", label: "Home Build", files: homePhotos },
 ] as const;
 
+const thumbSizes = "(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1100px) 33vw, 25vw";
+
 export function PortfolioFilter({ initial = "all", limit }: { initial?: string; limit?: number }) {
   const [filter, setFilter] = useState(initial);
   const [open, setOpen] = useState<number | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const touchX = useRef<number | null>(null);
+  const swiped = useRef(false);
   const files = useMemo(() => {
     const match = groups.find((g) => g.id === filter);
     const unique = [...new Set(match ? match.files : [])];
     return typeof limit === "number" ? unique.slice(0, limit) : unique;
   }, [filter, limit]);
+
+  const step = (dir: 1 | -1) => {
+    setOpen((index) => (index === null ? 0 : (index + dir + files.length) % files.length));
+  };
+
+  useEffect(() => {
+    if (open === null) return;
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(null);
+      if (event.key === "ArrowRight") step(1);
+      if (event.key === "ArrowLeft") step(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [open, files.length]);
 
   return (
     <div>
@@ -55,14 +81,53 @@ export function PortfolioFilter({ initial = "all", limit }: { initial?: string; 
       <div className="grid">
         {files.map((file, index) => (
           <button key={file} type="button" onClick={() => setOpen(index)}>
-            <img src={media(file)} alt={photoLabel(file)} />
+            <img
+              src={media(file)}
+              alt={photoLabel(file)}
+              width={1600}
+              height={1067}
+              loading="lazy"
+              decoding="async"
+              sizes={thumbSizes}
+            />
             <span className="cap">{photoLabel(file)}</span>
           </button>
         ))}
       </div>
       {open !== null && files[open] ? (
-        <div className="lightbox" onClick={() => setOpen(null)}>
-          <button className="close" type="button">
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={photoLabel(files[open])}
+          onClick={() => {
+            if (swiped.current) {
+              swiped.current = false;
+              return;
+            }
+            setOpen(null);
+          }}
+          onTouchStart={(event) => {
+            touchX.current = event.changedTouches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(event) => {
+            if (touchX.current == null) return;
+            const dx = (event.changedTouches[0]?.clientX ?? touchX.current) - touchX.current;
+            touchX.current = null;
+            if (Math.abs(dx) < 48 || files.length < 2) return;
+            swiped.current = true;
+            step(dx < 0 ? 1 : -1);
+          }}
+        >
+          <button
+            ref={closeRef}
+            className="close"
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              setOpen(null);
+            }}
+          >
             Close
           </button>
           {files.length > 1 ? (
@@ -71,20 +136,27 @@ export function PortfolioFilter({ initial = "all", limit }: { initial?: string; 
               type="button"
               onClick={(event) => {
                 event.stopPropagation();
-                setOpen((index) => (index === null ? 0 : (index + files.length - 1) % files.length));
+                step(-1);
               }}
             >
               Previous
             </button>
           ) : null}
-          <img src={media(files[open])} alt={photoLabel(files[open])} onClick={(event) => event.stopPropagation()} />
+          <img
+            src={media(files[open])}
+            alt={photoLabel(files[open])}
+            width={1600}
+            height={1067}
+            decoding="async"
+            onClick={(event) => event.stopPropagation()}
+          />
           {files.length > 1 ? (
             <button
               className="nav next"
               type="button"
               onClick={(event) => {
                 event.stopPropagation();
-                setOpen((index) => (index === null ? 0 : (index + 1) % files.length));
+                step(1);
               }}
             >
               Next

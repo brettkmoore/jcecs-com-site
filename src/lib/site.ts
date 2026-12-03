@@ -13,6 +13,24 @@ export function media(file: string) {
 export const PHONE = "1-425-643-7986";
 export const FAX = "1-425-562-6904";
 export const LICENSE = "JCENTEC875JQ";
+export const siteUrl = "https://jcecs-com.vercel.app";
+export const siteDescription =
+  "Seattle's premier home builder and remodeler since 1984. Luxury custom builds, remodeling and renovations, maintenance, and creation of your dream bathroom.";
+export const ogImage = `${siteUrl}/og/jcecs-og-1200x630.jpg`;
+export const ogImageAlt =
+  "Curved stone stair and formal entry of a finished brick-and-siding custom home, built by JC Enterprises.";
+
+export function pageMeta(title: string, path: string, description = siteDescription) {
+  const url = `${siteUrl}${path === "/" ? "/" : path}`;
+  return [
+    { title },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:url", content: url },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+  ];
+}
 
 const kitchens = "gallery/homepage/Kitchens";
 const indoor = "gallery/homepage/IndoorSpaces";

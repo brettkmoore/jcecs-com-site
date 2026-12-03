@@ -1,7 +1,11 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { ogImage, ogImageAlt, siteDescription, siteUrl } from "@/lib/site";
+
 import appCss from "../styles.css?url";
+
+const defaultTitle = "JC Enterprises – Seattle's Premier Home Builder & Remodeler Since 1984";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -38,14 +42,26 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "JC Enterprises – Seattle's Premier Home Builder & Remodeler Since 1984" },
+      { title: defaultTitle },
       {
         name: "description",
-        content:
-          "Seattle's premier home builder and remodeler since 1984. Luxury custom builds, remodeling and renovations, maintenance, and creation of your dream bathroom.",
+        content: siteDescription,
       },
       { name: "robots", content: "noindex, nofollow" },
       { name: "theme-color", content: "#141311" },
+      { property: "og:title", content: defaultTitle },
+      { property: "og:description", content: siteDescription },
+      { property: "og:url", content: `${siteUrl}/` },
+      { property: "og:image", content: ogImage },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: ogImageAlt },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "JC Enterprises" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: defaultTitle },
+      { name: "twitter:description", content: siteDescription },
+      { name: "twitter:image", content: ogImage },
     ],
     links: [
       { rel: "icon", href: "/images/wix/05a926_ebb111416e6841a5bf276ffa9a1b322c.png" },

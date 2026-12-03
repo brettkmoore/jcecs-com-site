@@ -2,13 +2,18 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteFrame } from "@/components/site-frame";
 import { PortfolioFilter } from "@/components/portfolio-filter";
 import { InquiryForm } from "@/components/inquiry-form";
-import { heroPhoto, heroPhotoSmall, LICENSE, media, pageBanners, photoLabel, servicePhotos } from "@/lib/site";
+import { heroPhoto, heroPhotoSmall, LICENSE, media, pageBanners, pageMeta, photoLabel, servicePhotos } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
+    meta: pageMeta("JC Enterprises – Custom Home Builder in Bellevue & the Eastside", "/"),
+    links: [
       {
-        title: "JC Enterprises – Custom Home Builder in Bellevue & the Eastside",
+        rel: "preload",
+        as: "image",
+        href: media(heroPhoto),
+        imageSrcSet: `${media(heroPhotoSmall)} 1280w, ${media(heroPhoto)} 2560w`,
+        imageSizes: "100vw",
       },
     ],
   }),
@@ -23,6 +28,10 @@ function Home() {
           src={media(heroPhoto)}
           srcSet={`${media(heroPhotoSmall)} 1280w, ${media(heroPhoto)} 2560w`}
           sizes="100vw"
+          width={2560}
+          height={1707}
+          fetchPriority="high"
+          decoding="async"
           alt={photoLabel(heroPhoto)}
         />
         <div className="stage-copy">
@@ -76,7 +85,15 @@ function Home() {
             About the company
           </Link>
         </div>
-        <img src={media(servicePhotos.remodel)} alt={photoLabel(servicePhotos.remodel)} />
+        <img
+          src={media(servicePhotos.remodel)}
+          alt={photoLabel(servicePhotos.remodel)}
+          width={1600}
+          height={1067}
+          loading="lazy"
+          decoding="async"
+          sizes="(max-width: 900px) 100vw, 50vw"
+        />
       </section>
 
       <section className="section">
@@ -86,21 +103,45 @@ function Home() {
         </div>
         <div className="mosaic">
           <Link className="tile tile-tall" to="/luxury-custom-builds">
-            <img src={media(servicePhotos.custom)} alt={photoLabel(servicePhotos.custom)} />
+            <img
+              src={media(servicePhotos.custom)}
+              alt={photoLabel(servicePhotos.custom)}
+              width={1600}
+              height={1067}
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
             <span>
               Custom homes
               <small>New builds and estates</small>
             </span>
           </Link>
           <Link className="tile" to="/remodeling-and-renovations">
-            <img src={media(pageBanners.remodel)} alt={photoLabel(pageBanners.remodel)} />
+            <img
+              src={media(pageBanners.remodel)}
+              alt={photoLabel(pageBanners.remodel)}
+              width={1600}
+              height={1067}
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 900px) 100vw, 33vw"
+            />
             <span>
               Remodels
               <small>Kitchens, additions, whole houses</small>
             </span>
           </Link>
           <Link className="tile" to="/dream-bathroom">
-            <img src={media(servicePhotos.bath)} alt={photoLabel(servicePhotos.bath)} />
+            <img
+              src={media(servicePhotos.bath)}
+              alt={photoLabel(servicePhotos.bath)}
+              width={1600}
+              height={1067}
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 900px) 100vw, 33vw"
+            />
             <span>
               Bathrooms
               <small>The room clients ask for most</small>

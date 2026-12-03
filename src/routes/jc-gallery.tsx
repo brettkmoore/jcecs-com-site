@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageBanner } from "@/components/page-banner";
 import { PortfolioFilter } from "@/components/portfolio-filter";
 import { SiteFrame } from "@/components/site-frame";
-import { media, pageBanners } from "@/lib/site";
+import { media, pageBanners, pageMeta } from "@/lib/site";
 
 const galleryFilters = [
   "all",
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/jc-gallery")({
   validateSearch: (search: Record<string, unknown>): { filter: GalleryFilter } => ({
     filter: isGalleryFilter(search.filter) ? search.filter : "all",
   }),
-  head: () => ({ meta: [{ title: "Work – JC Enterprises" }] }),
+  head: () => ({ meta: pageMeta("Work – JC Enterprises", "/jc-gallery") }),
   component: Gallery,
 });
 

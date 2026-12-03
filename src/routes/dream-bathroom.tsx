@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageBanner } from "@/components/page-banner";
 import { SiteFrame } from "@/components/site-frame";
-import { bathroomPhotos, media, photoLabel, servicePhotos } from "@/lib/site";
+import { bathroomPhotos, media, pageMeta, photoLabel, servicePhotos } from "@/lib/site";
 
 export const Route = createFileRoute("/dream-bathroom")({
-  head: () => ({ meta: [{ title: "Creating Your Dream Bathroom – JC Enterprises" }] }),
+  head: () => ({ meta: pageMeta("Creating Your Dream Bathroom – JC Enterprises", "/dream-bathroom") }),
   component: Page,
 });
 

@@ -9,7 +9,7 @@ export function PageBanner({
 }) {
   return (
     <section className="page-banner">
-      <img src={image} alt="" />
+      <img src={image} alt="" width={1600} height={1067} decoding="async" />
       <div>
         <p className="eyebrow">{kicker}</p>
         <h1>{title}</h1>

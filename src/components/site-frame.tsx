@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { LICENSE } from "@/lib/site";
 
@@ -13,6 +13,34 @@ export function SiteFrame({ children, home }: { children: ReactNode; home?: bool
   const path = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(!home);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [path]);
+
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", open);
+    if (open) {
+      menuRef.current?.querySelector("a")?.focus();
+    } else if (wasOpen.current) {
+      toggleRef.current?.focus();
+    }
+    wasOpen.current = open;
+    return () => document.body.classList.remove("menu-open");
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   useEffect(() => {
     if (!home) return;
@@ -54,9 +82,9 @@ export function SiteFrame({ children, home }: { children: ReactNode; home?: bool
       <header id="header" className={solid || open ? "is-solid" : ""}>
         <div className="header-inner">
           <Link to="/" className="brand" onClick={() => setOpen(false)}>
-            <img src={WORDMARK} alt="JC Enterprises" />
+            <img src={WORDMARK} alt="JC Enterprises" width={600} height={50} />
           </Link>
-          <nav id="top-menu" className={open ? "open" : ""}>
+          <nav id="top-menu" ref={menuRef} className={open ? "open" : ""}>
             <ul>
               <li className="mobile-call">
                 <a href="tel:+14256437986">(425) 643-7986</a>
@@ -102,9 +130,11 @@ export function SiteFrame({ children, home }: { children: ReactNode; home?: bool
               Start a conversation
             </Link>
             <button
+              ref={toggleRef}
               className="nav-toggle"
               type="button"
               aria-expanded={open}
+              aria-controls="top-menu"
               onClick={() => setOpen((v) => !v)}
             >
               {open ? "Close" : "Menu"}
@@ -112,15 +142,18 @@ export function SiteFrame({ children, home }: { children: ReactNode; home?: bool
           </div>
         </div>
       </header>
-      {children}
+      {open ? (
+        <button className="menu-backdrop" type="button" aria-label="Close menu" onClick={() => setOpen(false)} />
+      ) : null}
+      <main>{children}</main>
       <footer id="footer-row">
         <div id="footer">
           <div>
-            <img src={WORDMARK} alt="" />
+            <img src={WORDMARK} alt="" width={600} height={50} />
             <p className="motto">Seattle’s premier home builder and remodeler since 1984</p>
           </div>
           <div>
-            <h3>Visit</h3>
+            <h2>Visit</h2>
             <p>
               1489 130th Ave NE #2398
               <br />
@@ -136,7 +169,7 @@ export function SiteFrame({ children, home }: { children: ReactNode; home?: bool
             <p>WA Contractor License #{LICENSE}</p>
           </div>
           <div>
-            <h3>Pages</h3>
+            <h2>Pages</h2>
             <p>
               <Link to="/">Home</Link>
             </p>

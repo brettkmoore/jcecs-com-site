@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageBanner } from "@/components/page-banner";
 import { PortfolioFilter } from "@/components/portfolio-filter";
 import { SiteFrame } from "@/components/site-frame";
-import { media, pageBanners } from "@/lib/site";
+import { media, pageBanners, pageMeta } from "@/lib/site";
 
 export const Route = createFileRoute("/remodeling-and-renovations")({
-  head: () => ({ meta: [{ title: "Remodeling and Renovations – JC Enterprises" }] }),
+  head: () => ({ meta: pageMeta("Remodeling and Renovations – JC Enterprises", "/remodeling-and-renovations") }),
   component: Page,
 });
 

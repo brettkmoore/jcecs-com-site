@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageBanner } from "@/components/page-banner";
 import { SiteFrame } from "@/components/site-frame";
-import { media, pageBanners } from "@/lib/site";
+import { media, pageBanners, pageMeta } from "@/lib/site";
 
 export const Route = createFileRoute("/what-we-do")({
-  head: () => ({ meta: [{ title: "What We Do – JC Enterprises" }] }),
+  head: () => ({ meta: pageMeta("What We Do – JC Enterprises", "/what-we-do") }),
   component: What,
 });
 
