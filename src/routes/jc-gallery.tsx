@@ -4,12 +4,35 @@ import { PortfolioFilter } from "@/components/portfolio-filter";
 import { SiteFrame } from "@/components/site-frame";
 import { media, pageBanners } from "@/lib/site";
 
+const galleryFilters = [
+  "all",
+  "kitchens",
+  "bathrooms",
+  "indoor",
+  "outdoor",
+  "decks",
+  "outdoor-kitchens",
+  "pools",
+  "storage",
+  "home",
+] as const;
+
+export type GalleryFilter = (typeof galleryFilters)[number];
+
+function isGalleryFilter(value: unknown): value is GalleryFilter {
+  return typeof value === "string" && (galleryFilters as readonly string[]).includes(value);
+}
+
 export const Route = createFileRoute("/jc-gallery")({
+  validateSearch: (search: Record<string, unknown>): { filter: GalleryFilter } => ({
+    filter: isGalleryFilter(search.filter) ? search.filter : "all",
+  }),
   head: () => ({ meta: [{ title: "Work – JC Enterprises" }] }),
   component: Gallery,
 });
 
 function Gallery() {
+  const { filter } = Route.useSearch();
   return (
     <SiteFrame>
       <PageBanner image={media(pageBanners.gallery)} kicker="Portfolio" title="Selected work" />
@@ -19,7 +42,7 @@ function Gallery() {
           <br />
           Filter by the room, or look through the whole set.
         </p>
-        <PortfolioFilter />
+        <PortfolioFilter key={filter} initial={filter} />
       </div>
     </SiteFrame>
   );

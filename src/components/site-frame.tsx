@@ -71,6 +71,20 @@ export function SiteFrame({ children, home }: { children: ReactNode; home?: bool
                   {item("/luxury-custom-builds", "Custom Homes")}
                   {item("/remodeling-and-renovations", "Remodels")}
                   {item("/dream-bathroom", "Bathrooms")}
+                  <li>
+                    <Link to="/jc-gallery" search={{ filter: "decks" }} onClick={() => setOpen(false)}>
+                      Decks
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/jc-gallery"
+                      search={{ filter: "outdoor-kitchens" }}
+                      onClick={() => setOpen(false)}
+                    >
+                      Outdoor Kitchens
+                    </Link>
+                  </li>
                   {item("/maintenance", "Maintenance")}
                 </ul>
               </li>

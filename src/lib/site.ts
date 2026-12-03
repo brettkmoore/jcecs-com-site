@@ -21,9 +21,11 @@ const storage = "gallery/homepage/StorageSolutions";
 const homes = "gallery/homepage/HomeBuild";
 const pools = "gallery/homepage/Pools";
 const baths = "gallery/homepage/Bathrooms";
+const decks = "gallery/homepage/Decks";
+const outdoorKitchens = "gallery/homepage/OutdoorKitchens";
 
-/** Finished twilight elevation. Replaces the small slideshow thumbnail as the hero. */
-export const heroPhoto = `${homes}/wolff-twilight-front-elevation.webp`;
+/** 2400px Fanning kitchen. Sharp enough for the full-bleed homepage hero. */
+export const heroPhoto = "gallery/homepage/hero-fanning-kitchen-island.webp";
 
 /** Distinct banners so pages do not repeat the same thin set. */
 export const pageBanners = {
@@ -190,6 +192,20 @@ export const poolPhotos = [
   `${pools}/pool-and-fire-pit-angle.webp`,
 ];
 
+export const deckPhotos = [
+  `${decks}/timber-deck-and-pergola-fireplace.webp`,
+  `${decks}/timber-deck-built-in-grill.webp`,
+  `${decks}/timber-deck-under-pergola-seating.webp`,
+  `${decks}/timber-deck-steps-and-pergola.webp`,
+];
+
+export const outdoorKitchenPhotos = [
+  `${outdoorKitchens}/covered-outdoor-kitchen-with-grills.webp`,
+  `${outdoorKitchens}/outdoor-kitchen-island-and-grill.webp`,
+  `${outdoorKitchens}/outdoor-kitchen-bar-toward-grill.webp`,
+  `${outdoorKitchens}/pergola-built-in-outdoor-kitchen.webp`,
+];
+
 export const servicePhotos = {
   custom: pageBanners.custom,
   remodel: `${kitchens}/fanning-kitchen-range-and-island.webp`,
@@ -214,12 +230,17 @@ export const allPhotos = weave([
   kitchenPhotos,
   bathroomPhotos,
   outdoorPhotos,
+  deckPhotos,
+  outdoorKitchenPhotos,
   poolPhotos,
   indoorPhotos,
   storagePhotos,
 ]);
 
 export function photoLabel(file: string) {
+  if (file.endsWith("hero-fanning-kitchen-island.webp")) {
+    return "Custom white kitchen with a granite island, professional range, and dining room beyond, built by JC Enterprises";
+  }
   const base = file.split("/").pop() ?? file;
   const stem = base.replace(/\.[^.]+$/, "");
   if (!/^\d/.test(stem) && stem.includes("-") && !stem.startsWith("Home-page")) {
@@ -230,6 +251,8 @@ export function photoLabel(file: string) {
   if (file.includes("/Bathrooms/")) return "Bathroom";
   if (file.includes("/IndoorSpaces/")) return "Indoor room";
   if (file.includes("/OutdoorSpaces/")) return "Outdoor space";
+  if (file.includes("/Decks/")) return "Deck";
+  if (file.includes("/OutdoorKitchens/")) return "Outdoor kitchen";
   if (file.includes("/StorageSolutions/")) return "Storage";
   if (file.includes("/Pools/")) return "Pool";
   if (file.includes("/HomeBuild/") || file === heroPhoto) return "Custom home";
