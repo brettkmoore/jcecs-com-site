@@ -242,7 +242,12 @@ p { margin: 0 0 14px; }
   text-align: center;
   padding: 96px 8vw 64px;
   color: var(--color-cream);
-  background: rgba(0, 0, 0, 0.45);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.38) 45%,
+    rgba(0, 0, 0, 0.32) 100%
+  );
 }
 
 .stage-copy .eyebrow { color: #f3e6cf; }
