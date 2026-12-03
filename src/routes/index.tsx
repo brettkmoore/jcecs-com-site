@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteFrame } from "@/components/site-frame";
 import { PortfolioFilter } from "@/components/portfolio-filter";
 import { InquiryForm } from "@/components/inquiry-form";
-import { heroPhoto, LICENSE, media, pageBanners, photoLabel, servicePhotos } from "@/lib/site";
+import { heroPhoto, heroPhotoSmall, LICENSE, media, pageBanners, photoLabel, servicePhotos } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,7 +19,12 @@ function Home() {
   return (
     <SiteFrame home>
       <section className="stage">
-        <img src={media(heroPhoto)} alt={photoLabel(heroPhoto)} />
+        <img
+          src={media(heroPhoto)}
+          srcSet={`${media(heroPhotoSmall)} 1280w, ${media(heroPhoto)} 2560w`}
+          sizes="100vw"
+          alt={photoLabel(heroPhoto)}
+        />
         <div className="stage-copy">
           <p className="eyebrow">Bellevue · Eastside · Snoqualmie Valley</p>
           <h1>Seattle’s premier home builder and remodeler since 1984</h1>

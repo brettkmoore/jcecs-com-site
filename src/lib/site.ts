@@ -24,8 +24,10 @@ const baths = "gallery/homepage/Bathrooms";
 const decks = "gallery/homepage/Decks";
 const outdoorKitchens = "gallery/homepage/OutdoorKitchens";
 
-/** Wolff twilight front elevation, 1154×641. Watermark cropped; not upscaled. */
-export const heroPhoto = "gallery/homepage/hero-wolff-twilight-front-elevation.webp";
+/** Covered outdoor kitchen and cedar deck, 2560×1920. Not upscaled. */
+export const heroPhoto = "gallery/homepage/hero-outdoor-kitchen-covered-deck-2560.webp";
+/** Same frame at 1280×960, for smaller viewports. */
+export const heroPhotoSmall = "gallery/homepage/hero-outdoor-kitchen-covered-deck-1280.webp";
 
 /** Distinct banners so pages do not repeat the same thin set. */
 export const pageBanners = {
@@ -238,6 +240,12 @@ export const allPhotos = weave([
 ]);
 
 export function photoLabel(file: string) {
+  if (
+    file.endsWith("hero-outdoor-kitchen-covered-deck-2560.webp") ||
+    file.endsWith("hero-outdoor-kitchen-covered-deck-1280.webp")
+  ) {
+    return "Covered outdoor kitchen and cedar deck among evergreens, with a stone fireplace and lounge seating, built by JC Enterprises";
+  }
   if (file.endsWith("hero-wolff-twilight-front-elevation.webp")) {
     return "Twilight front elevation of a modern custom home among evergreens, with warm interior lighting, stone and wood cladding, and a paved motor court, built by JC Enterprises";
   }
