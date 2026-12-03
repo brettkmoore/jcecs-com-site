@@ -24,8 +24,10 @@ const baths = "gallery/homepage/Bathrooms";
 const decks = "gallery/homepage/Decks";
 const outdoorKitchens = "gallery/homepage/OutdoorKitchens";
 
-/** Wolff twilight front elevation, 1154×641. Watermark cropped; not upscaled. */
-export const heroPhoto = "gallery/homepage/hero-wolff-twilight-front-elevation.webp";
+/** Finished brick estate courtyard and fountain, 2560×1707. Not upscaled. */
+export const heroPhoto = "gallery/homepage/hero-estate-courtyard-2560.webp";
+/** Same frame at 1280×853, for smaller viewports. */
+export const heroPhotoSmall = "gallery/homepage/hero-estate-courtyard-1280.webp";
 
 /** Distinct banners so pages do not repeat the same thin set. */
 export const pageBanners = {
@@ -238,6 +240,12 @@ export const allPhotos = weave([
 ]);
 
 export function photoLabel(file: string) {
+  if (
+    file.endsWith("hero-estate-courtyard-2560.webp") ||
+    file.endsWith("hero-estate-courtyard-1280.webp")
+  ) {
+    return "Courtyard and fountain in front of a finished brick-and-siding custom home, with hedges and a covered terrace, built by JC Enterprises";
+  }
   if (file.endsWith("hero-wolff-twilight-front-elevation.webp")) {
     return "Twilight front elevation of a modern custom home among evergreens, with warm interior lighting, stone and wood cladding, and a paved motor court, built by JC Enterprises";
   }
