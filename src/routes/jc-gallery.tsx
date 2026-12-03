@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageBanner } from "@/components/page-banner";
 import { PortfolioFilter } from "@/components/portfolio-filter";
 import { SiteFrame } from "@/components/site-frame";
-import { heroPhoto, media } from "@/lib/site";
+import { media, pageBanners } from "@/lib/site";
 
 export const Route = createFileRoute("/jc-gallery")({
   head: () => ({ meta: [{ title: "Work – JC Enterprises" }] }),
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/jc-gallery")({
 function Gallery() {
   return (
     <SiteFrame>
-      <PageBanner image={media(heroPhoto)} kicker="Portfolio" title="Selected work" />
+      <PageBanner image={media(pageBanners.gallery)} kicker="Portfolio" title="Selected work" />
       <div id="container">
         <p className="lede">
           Finished rooms and houses from the JC Enterprises archive.

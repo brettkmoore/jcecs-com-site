@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageBanner } from "@/components/page-banner";
 import { SiteFrame } from "@/components/site-frame";
-import { indoorPhotos, media } from "@/lib/site";
+import { media, pageBanners } from "@/lib/site";
 
 export const Route = createFileRoute("/maintenance")({
   head: () => ({ meta: [{ title: "Maintenance – JC Enterprises" }] }),
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/maintenance")({
 function Page() {
   return (
     <SiteFrame>
-      <PageBanner image={media(indoorPhotos[1] ?? indoorPhotos[0])} kicker="After the build" title="Maintenance" />
+      <PageBanner image={media(pageBanners.maintenance)} kicker="After the build" title="Maintenance" />
       <div id="container">
         <p>
           Your home is one of the largest investments of your life. With so many different issues,

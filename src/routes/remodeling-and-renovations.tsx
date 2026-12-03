@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageBanner } from "@/components/page-banner";
 import { PortfolioFilter } from "@/components/portfolio-filter";
 import { SiteFrame } from "@/components/site-frame";
-import { media, servicePhotos } from "@/lib/site";
+import { media, pageBanners } from "@/lib/site";
 
 export const Route = createFileRoute("/remodeling-and-renovations")({
   head: () => ({ meta: [{ title: "Remodeling and Renovations – JC Enterprises" }] }),
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/remodeling-and-renovations")({
 function Page() {
   return (
     <SiteFrame>
-      <PageBanner image={media(servicePhotos.remodel)} kicker="Remodels" title="Remodeling and Renovations" />
+      <PageBanner image={media(pageBanners.remodel)} kicker="Remodels" title="Remodeling and Renovations" />
       <div id="container">
         <p>
           Have you been thinking about a remodeling project for your business or home? Do you have

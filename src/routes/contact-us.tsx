@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { InquiryForm } from "@/components/inquiry-form";
 import { PageBanner } from "@/components/page-banner";
 import { SiteFrame } from "@/components/site-frame";
-import { heroPhoto, LICENSE, media } from "@/lib/site";
+import { LICENSE, media, pageBanners } from "@/lib/site";
 
 export const Route = createFileRoute("/contact-us")({
   head: () => ({ meta: [{ title: "Contact Us – JC Enterprises" }] }),
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/contact-us")({
 function Contact() {
   return (
     <SiteFrame>
-      <PageBanner image={media(heroPhoto)} kicker="Bellevue" title="Contact Us" />
+      <PageBanner image={media(pageBanners.contact)} kicker="Bellevue" title="Contact Us" />
       <div id="container">
         <p>Discover why JC Enterprises is the essence of what a luxury homebuilder should be.</p>
         <p>

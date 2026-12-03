@@ -8,6 +8,7 @@ import {
   media,
   outdoorPhotos,
   photoLabel,
+  poolPhotos,
   storagePhotos,
 } from "@/lib/site";
 
@@ -17,6 +18,7 @@ const groups = [
   { id: "bathrooms", label: "Bathrooms", files: bathroomPhotos },
   { id: "indoor", label: "Indoor Spaces", files: indoorPhotos },
   { id: "outdoor", label: "Outdoor Spaces", files: outdoorPhotos },
+  { id: "pools", label: "Pools", files: poolPhotos },
   { id: "storage", label: "Storage", files: storagePhotos },
   { id: "home", label: "Home Build", files: homePhotos },
 ] as const;

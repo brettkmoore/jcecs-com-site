@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageBanner } from "@/components/page-banner";
 import { PortfolioFilter } from "@/components/portfolio-filter";
 import { SiteFrame } from "@/components/site-frame";
-import { heroPhoto, media } from "@/lib/site";
+import { media, pageBanners } from "@/lib/site";
 
 export const Route = createFileRoute("/luxury-custom-builds")({
   head: () => ({ meta: [{ title: "Luxury Custom Builds – JC Enterprises" }] }),
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/luxury-custom-builds")({
 function Page() {
   return (
     <SiteFrame>
-      <PageBanner image={media(heroPhoto)} kicker="Custom homes" title="Luxury Custom Builds" />
+      <PageBanner image={media(pageBanners.custom)} kicker="Custom homes" title="Luxury Custom Builds" />
       <div id="container">
         <p>
           With over two decades of experience building homes in the greater Seattle area, JC

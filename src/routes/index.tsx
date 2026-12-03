@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteFrame } from "@/components/site-frame";
 import { PortfolioFilter } from "@/components/portfolio-filter";
 import { InquiryForm } from "@/components/inquiry-form";
-import { heroPhoto, LICENSE, media, servicePhotos } from "@/lib/site";
+import { heroPhoto, LICENSE, media, pageBanners, photoLabel, servicePhotos } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,7 +19,7 @@ function Home() {
   return (
     <SiteFrame home>
       <section className="stage">
-        <img src={media(heroPhoto)} alt="Custom shingle home with a stone terrace, built by JC Enterprises" />
+        <img src={media(heroPhoto)} alt={photoLabel(heroPhoto)} />
         <div className="stage-copy">
           <p className="eyebrow">Bellevue · Eastside · Snoqualmie Valley</p>
           <h1>Seattle’s premier home builder and remodeler since 1984</h1>
@@ -71,7 +71,7 @@ function Home() {
             About the company
           </Link>
         </div>
-        <img src={media(servicePhotos.remodel)} alt="Marble kitchen island in a JC Enterprises remodel" />
+        <img src={media(servicePhotos.remodel)} alt={photoLabel(servicePhotos.remodel)} />
       </section>
 
       <section className="section">
@@ -81,21 +81,21 @@ function Home() {
         </div>
         <div className="mosaic">
           <Link className="tile tile-tall" to="/luxury-custom-builds">
-            <img src={media(servicePhotos.custom)} alt="" />
+            <img src={media(servicePhotos.custom)} alt={photoLabel(servicePhotos.custom)} />
             <span>
               Custom homes
               <small>New builds and estates</small>
             </span>
           </Link>
           <Link className="tile" to="/remodeling-and-renovations">
-            <img src={media("gallery/homepage/Kitchens/18-Kitchens.jpg")} alt="" />
+            <img src={media(pageBanners.remodel)} alt={photoLabel(pageBanners.remodel)} />
             <span>
               Remodels
               <small>Kitchens, additions, whole houses</small>
             </span>
           </Link>
           <Link className="tile" to="/dream-bathroom">
-            <img src={media(servicePhotos.bath)} alt="" />
+            <img src={media(servicePhotos.bath)} alt={photoLabel(servicePhotos.bath)} />
             <span>
               Bathrooms
               <small>The room clients ask for most</small>

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageBanner } from "@/components/page-banner";
 import { SiteFrame } from "@/components/site-frame";
-import { media, servicePhotos } from "@/lib/site";
+import { media, pageBanners } from "@/lib/site";
 
 export const Route = createFileRoute("/what-we-do")({
   head: () => ({ meta: [{ title: "What We Do – JC Enterprises" }] }),
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/what-we-do")({
 function What() {
   return (
     <SiteFrame>
-      <PageBanner image={media(servicePhotos.remodel)} kicker="Services" title="What We Do" />
+      <PageBanner image={media(pageBanners.services)} kicker="Services" title="What We Do" />
       <div id="container">
         <p>
           We specialize in complete construction and tear down, renovation, remodeling, and
