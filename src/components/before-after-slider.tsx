@@ -88,38 +88,39 @@ export function BeforeAfterSlider({
       <div
         ref={frameRef}
         className="before-after-frame"
-        style={{ aspectRatio: `${before.width} / ${before.height}`, ["--ba" as string]: `${value}%` }}
+        style={{ ["--ba" as string]: `${value}%` }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
       >
-        <img
-          className="before-after-after"
-          src={media(after.src)}
-          srcSet={thumbSrcSet(after.src)}
-          sizes={sizes}
-          alt={after.alt}
-          width={after.width}
-          height={after.height}
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-        />
-        <img
-          className="before-after-before"
-          src={media(before.src)}
-          srcSet={thumbSrcSet(before.src)}
-          sizes={sizes}
-          alt={before.alt}
-          width={before.width}
-          height={before.height}
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-        />
-        <span className="before-after-label before">Before</span>
-        <span className="before-after-label after">After</span>
+        <div className="before-after-stage" style={{ aspectRatio: `${before.width} / ${before.height}` }}>
+          <img
+            src={media(before.src)}
+            srcSet={thumbSrcSet(before.src)}
+            sizes={sizes}
+            alt={before.alt}
+            width={before.width}
+            height={before.height}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+          />
+          <img
+            className="before-after-after"
+            src={media(after.src)}
+            srcSet={thumbSrcSet(after.src)}
+            sizes={sizes}
+            alt={after.alt}
+            width={after.width}
+            height={after.height}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+          />
+          <span className="before-after-label before">Before</span>
+          <span className="before-after-label after">After</span>
+        </div>
         <button
           type="button"
           className="before-after-handle"
@@ -128,6 +129,7 @@ export function BeforeAfterSlider({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={value}
+          aria-valuetext={`${value} percent after`}
           onKeyDown={onKeyDown}
         />
       </div>

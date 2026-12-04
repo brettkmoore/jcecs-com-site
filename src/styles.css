@@ -494,11 +494,16 @@ p { margin: 0 0 14px; }
   position: relative;
   width: 100%;
   max-width: 100%;
-  overflow: hidden;
-  background: var(--color-ink);
   touch-action: pan-y;
   user-select: none;
   cursor: ew-resize;
+}
+
+.before-after-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-ink);
 }
 
 .before-after img {
@@ -511,7 +516,8 @@ p { margin: 0 0 14px; }
   pointer-events: none;
 }
 
-.before-after-before {
+.before-after-after {
+  z-index: 1;
   clip-path: inset(0 calc(100% - var(--ba)) 0 0);
 }
 
@@ -545,6 +551,7 @@ p { margin: 0 0 14px; }
   padding: 0;
   background: transparent;
   cursor: ew-resize;
+  touch-action: pan-y;
 }
 
 .before-after-handle::before {
@@ -579,6 +586,13 @@ p { margin: 0 0 14px; }
 .before-after-handle:focus-visible::after {
   outline: 3px solid var(--color-brass);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .before-after-after,
+  .before-after-handle {
+    transition: none;
+  }
 }
 
 .grid {
