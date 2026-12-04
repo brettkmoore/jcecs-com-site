@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as BeforeAfterDemoRouteImport } from './routes/before-after-demo'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as DreamBathroomRouteImport } from './routes/dream-bathroom'
 import { Route as JcGalleryRouteImport } from './routes/jc-gallery'
@@ -28,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutUsRoute = AboutUsRouteImport.update({
   id: '/about-us',
   path: '/about-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeforeAfterDemoRoute = BeforeAfterDemoRouteImport.update({
+  id: '/before-after-demo',
+  path: '/before-after-demo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactUsRoute = ContactUsRouteImport.update({
@@ -75,6 +81,7 @@ const WhyUsRoute = WhyUsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/before-after-demo': typeof BeforeAfterDemoRoute
   '/contact-us': typeof ContactUsRoute
   '/dream-bathroom': typeof DreamBathroomRoute
   '/jc-gallery': typeof JcGalleryRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/before-after-demo': typeof BeforeAfterDemoRoute
   '/contact-us': typeof ContactUsRoute
   '/dream-bathroom': typeof DreamBathroomRoute
   '/jc-gallery': typeof JcGalleryRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/before-after-demo': typeof BeforeAfterDemoRoute
   '/contact-us': typeof ContactUsRoute
   '/dream-bathroom': typeof DreamBathroomRoute
   '/jc-gallery': typeof JcGalleryRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about-us'
+    | '/before-after-demo'
     | '/contact-us'
     | '/dream-bathroom'
     | '/jc-gallery'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about-us'
+    | '/before-after-demo'
     | '/contact-us'
     | '/dream-bathroom'
     | '/jc-gallery'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about-us'
+    | '/before-after-demo'
     | '/contact-us'
     | '/dream-bathroom'
     | '/jc-gallery'
@@ -151,6 +163,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
+  BeforeAfterDemoRoute: typeof BeforeAfterDemoRoute
   ContactUsRoute: typeof ContactUsRoute
   DreamBathroomRoute: typeof DreamBathroomRoute
   JcGalleryRoute: typeof JcGalleryRoute
@@ -175,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/about-us'
       fullPath: '/about-us'
       preLoaderRoute: typeof AboutUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/before-after-demo': {
+      id: '/before-after-demo'
+      path: '/before-after-demo'
+      fullPath: '/before-after-demo'
+      preLoaderRoute: typeof BeforeAfterDemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact-us': {
@@ -239,6 +259,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
+  BeforeAfterDemoRoute: BeforeAfterDemoRoute,
   ContactUsRoute: ContactUsRoute,
   DreamBathroomRoute: DreamBathroomRoute,
   JcGalleryRoute: JcGalleryRoute,

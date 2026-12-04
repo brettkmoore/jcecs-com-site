@@ -13,6 +13,8 @@ import {
   poolPhotos,
   storagePhotos,
 } from "@/lib/site";
+import { BeforeAfterSlider } from "@/components/before-after-slider";
+import { beforeAfterPairs } from "@/data/before-after";
 import thumbVariants from "@/generated/thumbs.json";
 
 const groups = [
@@ -28,6 +30,7 @@ const groups = [
   { id: "home", label: "Home Build", files: homePhotos },
 ] as const;
 
+const remodelFilters = new Set(["kitchens", "bathrooms", "indoor", "outdoor-kitchens"]);
 const thumbSizes = "(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1100px) 33vw, 25vw";
 
 function thumbSrcSet(file: string) {
@@ -47,6 +50,9 @@ export function PortfolioFilter({ initial = "all", limit }: { initial?: string; 
     const unique = [...new Set(match ? match.files : [])];
     return typeof limit === "number" ? unique.slice(0, limit) : unique;
   }, [filter, limit]);
+  const pairs = remodelFilters.has(filter)
+    ? beforeAfterPairs.filter((pair) => pair.category === filter)
+    : [];
 
   const step = (dir: 1 | -1) => {
     setOpen((index) => (index === null ? 0 : (index + dir + files.length) % files.length));
@@ -85,6 +91,19 @@ export function PortfolioFilter({ initial = "all", limit }: { initial?: string; 
           </button>
         ))}
       </div>
+      {pairs.length > 0 ? (
+        <section className="before-after-strip" aria-label="Before and after">
+          <h2>Before & After</h2>
+          {pairs.map((pair) => (
+            <BeforeAfterSlider
+              key={pair.id}
+              before={pair.before}
+              after={pair.after}
+              label={pair.title ? `Reveal after photo, ${pair.title}` : "Reveal after photo"}
+            />
+          ))}
+        </section>
+      ) : null}
       <div className="grid">
         {files.map((file, index) => (
           <button key={file} type="button" onClick={() => setOpen(index)}>
