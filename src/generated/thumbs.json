@@ -1740,5 +1740,33 @@
       "file": "gallery/homepage/Kitchens/traditional-kitchen-seven.webp",
       "w": 797
     }
+  ],
+  "gallery/before-after/stoecker-kitchen-before.webp": [
+    {
+      "file": "gallery/before-after/stoecker-kitchen-before-640.webp",
+      "w": 640
+    },
+    {
+      "file": "gallery/before-after/stoecker-kitchen-before-1280.webp",
+      "w": 1280
+    },
+    {
+      "file": "gallery/before-after/stoecker-kitchen-before.webp",
+      "w": 1600
+    }
+  ],
+  "gallery/before-after/stoecker-kitchen-after.webp": [
+    {
+      "file": "gallery/before-after/stoecker-kitchen-after-640.webp",
+      "w": 640
+    },
+    {
+      "file": "gallery/before-after/stoecker-kitchen-after-1280.webp",
+      "w": 1280
+    },
+    {
+      "file": "gallery/before-after/stoecker-kitchen-after.webp",
+      "w": 1600
+    }
   ]
 }
