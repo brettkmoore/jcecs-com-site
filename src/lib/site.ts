@@ -42,10 +42,12 @@ const baths = "gallery/homepage/Bathrooms";
 const decks = "gallery/homepage/Decks";
 const outdoorKitchens = "gallery/homepage/OutdoorKitchens";
 
-/** Formal entry and curved stone stair, 2560×1707. Not upscaled. */
-export const heroPhoto = "gallery/homepage/hero-estate-stairs-2560.webp";
+/** Street view of the finished estate, 2560×1707. Not upscaled. */
+export const heroPhoto = "gallery/homepage/hero-estate-front-2560.webp";
 /** Same frame at 1280×853, for smaller viewports. */
-export const heroPhotoSmall = "gallery/homepage/hero-estate-stairs-1280.webp";
+export const heroPhotoSmall = "gallery/homepage/hero-estate-front-1280.webp";
+/** Same frame at 3200×2133, for large screens. */
+export const heroPhotoLarge = "gallery/homepage/hero-estate-front-3200.webp";
 
 /** Distinct banners so pages do not repeat the same thin set. */
 export const pageBanners = {
@@ -232,6 +234,22 @@ export const servicePhotos = {
   bath: pageBanners.bath,
 };
 
+const commercial = "gallery/homepage/Commercial";
+
+export const commercialPhotos = [
+  `${commercial}/commercial-showroom-round-island-and-red-rug.webp`,
+  `${commercial}/commercial-showroom-open-kitchen-displays.webp`,
+  `${commercial}/commercial-showroom-red-feature-wall.webp`,
+  `${commercial}/commercial-showroom-white-kitchen-red-stools.webp`,
+  `${commercial}/commercial-showroom-demo-kitchen.webp`,
+  `${commercial}/commercial-showroom-kitchen-sink-detail.webp`,
+  `${commercial}/commercial-showroom-white-kitchen-with-tv.webp`,
+  `${commercial}/commercial-showroom-range-wall.webp`,
+  `${commercial}/commercial-showroom-tile-wall-and-bench.webp`,
+  `${commercial}/commercial-showroom-curved-appliance-wall.webp`,
+  `${commercial}/commercial-showroom-tile-sample-wall.webp`,
+];
+
 function weave(lists: string[][]) {
   const max = Math.max(...lists.map((list) => list.length));
   const out: string[] = [];
@@ -244,7 +262,7 @@ function weave(lists: string[][]) {
   return [...new Set(out)];
 }
 
-/** Residential rooms first, then storage. Showroom shots stay out of the gallery. */
+/** Residential rooms first. Commercial interiors stay on their own filter. */
 export const allPhotos = weave([
   homePhotos,
   kitchenPhotos,
@@ -259,6 +277,13 @@ export const allPhotos = weave([
 
 export function photoLabel(file: string) {
   if (
+    file.endsWith("hero-estate-front-3200.webp") ||
+    file.endsWith("hero-estate-front-2560.webp") ||
+    file.endsWith("hero-estate-front-1280.webp")
+  ) {
+    return "Street view of a finished brick-and-siding custom home with a stone walk, lamp posts and a curved stair, built by JC Enterprises";
+  }
+  if (
     file.endsWith("hero-estate-stairs-2560.webp") ||
     file.endsWith("hero-estate-stairs-1280.webp")
   ) {
@@ -269,6 +294,28 @@ export function photoLabel(file: string) {
   }
   if (file.endsWith("hero-fanning-kitchen-island.webp")) {
     return "Custom white kitchen with a granite island, professional range, and dining room beyond, built by JC Enterprises";
+  }
+  if (file.includes("/Commercial/")) {
+    const name = file.split("/").pop() ?? "";
+    const labels: Record<string, string> = {
+      "commercial-showroom-round-island-and-red-rug.webp":
+        "Commercial showroom with a round island and red rug",
+      "commercial-showroom-open-kitchen-displays.webp":
+        "Commercial showroom with open kitchen displays",
+      "commercial-showroom-red-feature-wall.webp": "Commercial showroom with a red feature wall",
+      "commercial-showroom-white-kitchen-red-stools.webp":
+        "Commercial showroom white kitchen with red stools",
+      "commercial-showroom-demo-kitchen.webp": "Commercial showroom demo kitchen",
+      "commercial-showroom-kitchen-sink-detail.webp": "Commercial showroom kitchen sink",
+      "commercial-showroom-white-kitchen-with-tv.webp":
+        "Commercial showroom white kitchen with a wall-mounted screen",
+      "commercial-showroom-range-wall.webp": "Commercial showroom cooking wall",
+      "commercial-showroom-tile-wall-and-bench.webp": "Commercial showroom tile wall and bench",
+      "commercial-showroom-curved-appliance-wall.webp":
+        "Commercial showroom with a curved appliance wall",
+      "commercial-showroom-tile-sample-wall.webp": "Commercial showroom tile sample wall",
+    };
+    return labels[name] ?? "Commercial interior";
   }
   const base = file.split("/").pop() ?? file;
   const stem = base.replace(/\.[^.]+$/, "");

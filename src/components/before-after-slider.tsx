@@ -1,8 +1,8 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import thumbVariants from "@/generated/thumbs.json";
 import { media } from "@/lib/site";
 
-const sizes = "(max-width: 1156px) 100vw, 1044px";
+const sizes = "(max-width: 900px) 100vw, 50vw";
 
 function thumbSrcSet(file: string) {
   const variants = (thumbVariants as Record<string, { file: string; w: number }[]>)[file];
@@ -15,17 +15,28 @@ type Side = { src: string; alt: string; width: number; height: number };
 export function BeforeAfterSlider({
   before,
   after,
-  label = "Reveal after photo",
+  title,
 }: {
   before: Side;
   after: Side;
-  label?: string;
+  title?: string;
 }) {
   const [value, setValue] = useState(50);
+  const [frameWidth, setFrameWidth] = useState(0);
   const frameRef = useRef<HTMLDivElement>(null);
   const track = useRef<{ id: number; x: number; y: number; mode: "pending" | "drag" | "scroll" } | null>(
     null,
   );
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const update = () => setFrameWidth(frame.clientWidth);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
 
   const setFromClientX = (clientX: number) => {
     const frame = frameRef.current;
@@ -83,6 +94,9 @@ export function BeforeAfterSlider({
     setValue(Math.min(100, Math.max(0, next)));
   };
 
+  const beforeNarrow = frameWidth > 0 && (value / 100) * frameWidth < 72;
+  const afterNarrow = frameWidth > 0 && ((100 - value) / 100) * frameWidth < 72;
+
   return (
     <figure className="before-after">
       <div
@@ -118,21 +132,26 @@ export function BeforeAfterSlider({
             decoding="async"
             draggable={false}
           />
-          <span className="before-after-label before">Before</span>
-          <span className="before-after-label after">After</span>
+          <span className={beforeNarrow ? "before-after-label before is-faded" : "before-after-label before"}>
+            Before
+          </span>
+          <span className={afterNarrow ? "before-after-label after is-faded" : "before-after-label after"}>
+            After
+          </span>
         </div>
         <button
           type="button"
           className="before-after-handle"
           role="slider"
-          aria-label={label}
+          aria-label="Before and after comparison"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={value}
-          aria-valuetext={`${value} percent after`}
+          aria-valuetext={`${value} percent before photo visible`}
           onKeyDown={onKeyDown}
         />
       </div>
+      {title ? <figcaption>{title}</figcaption> : null}
     </figure>
   );
 }

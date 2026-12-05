@@ -15,6 +15,7 @@ const galleryFilters = [
   "pools",
   "storage",
   "home",
+  "commercial",
 ] as const;
 
 export type GalleryFilter = (typeof galleryFilters)[number];

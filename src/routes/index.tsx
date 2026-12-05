@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteFrame } from "@/components/site-frame";
 import { PortfolioFilter } from "@/components/portfolio-filter";
 import { InquiryForm } from "@/components/inquiry-form";
-import { heroPhoto, heroPhotoSmall, LICENSE, media, pageBanners, pageMeta, photoLabel, servicePhotos } from "@/lib/site";
+import { heroPhoto, heroPhotoLarge, heroPhotoSmall, LICENSE, media, pageBanners, pageMeta, photoLabel, servicePhotos } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
         rel: "preload",
         as: "image",
         href: media(heroPhoto),
-        imageSrcSet: `${media(heroPhotoSmall)} 1280w, ${media(heroPhoto)} 2560w`,
+        imageSrcSet: `${media(heroPhotoSmall)} 1280w, ${media(heroPhoto)} 2560w, ${media(heroPhotoLarge)} 3200w`,
         imageSizes: "100vw",
       },
     ],
@@ -26,7 +26,7 @@ function Home() {
       <section className="stage">
         <img
           src={media(heroPhoto)}
-          srcSet={`${media(heroPhotoSmall)} 1280w, ${media(heroPhoto)} 2560w`}
+          srcSet={`${media(heroPhotoSmall)} 1280w, ${media(heroPhoto)} 2560w, ${media(heroPhotoLarge)} 3200w`}
           sizes="100vw"
           width={2560}
           height={1707}

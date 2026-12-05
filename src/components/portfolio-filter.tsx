@@ -6,6 +6,7 @@ import {
   homePhotos,
   indoorPhotos,
   kitchenPhotos,
+  commercialPhotos,
   media,
   outdoorKitchenPhotos,
   outdoorPhotos,
@@ -28,6 +29,7 @@ const groups = [
   { id: "pools", label: "Pools", files: poolPhotos },
   { id: "storage", label: "Storage", files: storagePhotos },
   { id: "home", label: "Home Build", files: homePhotos },
+  { id: "commercial", label: "Commercial", files: commercialPhotos },
 ] as const;
 
 const remodelFilters = new Set(["kitchens", "bathrooms", "indoor", "outdoor-kitchens"]);
@@ -94,14 +96,16 @@ export function PortfolioFilter({ initial = "all", limit }: { initial?: string; 
       {pairs.length > 0 ? (
         <section className="before-after-strip" aria-label="Before and after">
           <h2>Before & After</h2>
-          {pairs.map((pair) => (
-            <BeforeAfterSlider
-              key={pair.id}
-              before={pair.before}
-              after={pair.after}
-              label={pair.title ? `Reveal after photo, ${pair.title}` : "Reveal after photo"}
-            />
-          ))}
+          <div className="before-after-grid">
+            {pairs.map((pair) => (
+              <BeforeAfterSlider
+                key={pair.id}
+                before={pair.before}
+                after={pair.after}
+                title={pair.title}
+              />
+            ))}
+          </div>
         </section>
       ) : null}
       <div className="grid">
