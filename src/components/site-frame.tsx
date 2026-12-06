@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { LICENSE } from "@/lib/site";
+import { openConsentSettings } from "@/lib/consent";
 
 const WORDMARK = "/images/wix/05a926_ebb111416e6841a5bf276ffa9a1b322c.png";
 
@@ -91,7 +92,9 @@ export function SiteFrame({ children, home }: { children: ReactNode; home?: bool
       | "/luxury-custom-builds"
       | "/remodeling-and-renovations"
       | "/maintenance"
-      | "/dream-bathroom",
+      | "/dream-bathroom"
+      | "/can-we-build"
+      | "/privacy",
     label: string,
   ) => (
     <li className={current(path, href) ? "current" : ""}>
@@ -142,6 +145,7 @@ export function SiteFrame({ children, home }: { children: ReactNode; home?: bool
               </li>
               {item("/about-us", "About")}
               {item("/why-us", "Why Us")}
+              {item("/can-we-build", "Can We Build?")}
               {item("/contact-us", "Contact")}
             </ul>
           </nav>
@@ -198,7 +202,7 @@ export function SiteFrame({ children, home }: { children: ReactNode; home?: bool
               <Link to="/">Home</Link>
             </p>
             <p>
-              <Link to="/jc-gallery">Work</Link>
+              <Link to="/jc-gallery" search={{ filter: "all" }}>Work</Link>
             </p>
             <p>
               <Link to="/what-we-do">Services</Link>
@@ -210,9 +214,18 @@ export function SiteFrame({ children, home }: { children: ReactNode; home?: bool
               <Link to="/why-us">Why Us</Link>
             </p>
             <p>
+              <Link to="/can-we-build">Can We Build?</Link>
+            </p>
+            <p>
               <Link to="/contact-us">Contact</Link>
             </p>
           </div>
+          <p className="legal">
+            <Link to="/privacy">Privacy</Link>
+            <button type="button" onClick={() => openConsentSettings()}>
+              Cookie settings
+            </button>
+          </p>
           <p className="copy">JC Enterprises Construction Services · Bellevue, Washington</p>
         </div>
       </footer>

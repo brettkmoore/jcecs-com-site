@@ -39,11 +39,14 @@ function Home() {
           <h1>Seattle’s premier home builder and remodeler since 1984</h1>
           <p>Custom homes, remodels, and the care that follows.</p>
           <div className="stage-actions">
-            <Link className="btn" to="/jc-gallery">
+            <Link className="btn" to="/jc-gallery" search={{ filter: "all" }}>
               View the work
             </Link>
             <Link className="btn btn-ghost" to="/contact-us">
               Start a conversation
+            </Link>
+            <Link className="btn btn-ghost" to="/can-we-build">
+              Free buildability analysis
             </Link>
           </div>
         </div>
@@ -158,7 +161,7 @@ function Home() {
         <div className="section-head">
           <p className="eyebrow">Portfolio</p>
           <h2>Selected work</h2>
-          <Link className="text-link" to="/jc-gallery">
+          <Link className="text-link" to="/jc-gallery" search={{ filter: "all" }}>
             All projects
           </Link>
         </div>
@@ -227,6 +230,16 @@ function Home() {
             <footer>Paul Valley, Organized Spaces</footer>
           </blockquote>
         </div>
+      </section>
+
+      <section className="section offer-band">
+        <p className="eyebrow">Your lot</p>
+        <h2>Free buildability analysis</h2>
+        <p>Tell us about the property and see what typically decides what can be built there.</p>
+        <p>The on-screen checklist is free. No email is needed to try it.</p>
+        <Link className="btn" to="/can-we-build">
+          Start the free analysis
+        </Link>
       </section>
 
       <section className="consult">

@@ -1,6 +1,8 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { ConsentBanner } from "@/components/consent-banner";
+import { AnalyticsListener } from "@/components/analytics-listener";
 import { ogImage, ogImageAlt, siteDescription, siteUrl } from "@/lib/site";
 
 import appCss from "../styles.css?url";
@@ -87,6 +89,8 @@ export const Route = createRootRoute({
         <AuthProvider>
           <Outlet />
         </AuthProvider>
+        <ConsentBanner />
+        <AnalyticsListener />
         <Scripts />
       </body>
     </html>

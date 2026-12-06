@@ -12,11 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as BeforeAfterDemoRouteImport } from './routes/before-after-demo'
+import { Route as CanWeBuildRouteImport } from './routes/can-we-build'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as DreamBathroomRouteImport } from './routes/dream-bathroom'
 import { Route as JcGalleryRouteImport } from './routes/jc-gallery'
 import { Route as LuxuryCustomBuildsRouteImport } from './routes/luxury-custom-builds'
 import { Route as MaintenanceRouteImport } from './routes/maintenance'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RemodelingAndRenovationsRouteImport } from './routes/remodeling-and-renovations'
 import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
 import { Route as WhyUsRouteImport } from './routes/why-us'
@@ -34,6 +36,11 @@ const AboutUsRoute = AboutUsRouteImport.update({
 const BeforeAfterDemoRoute = BeforeAfterDemoRouteImport.update({
   id: '/before-after-demo',
   path: '/before-after-demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CanWeBuildRoute = CanWeBuildRouteImport.update({
+  id: '/can-we-build',
+  path: '/can-we-build',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactUsRoute = ContactUsRouteImport.update({
@@ -61,6 +68,11 @@ const MaintenanceRoute = MaintenanceRouteImport.update({
   path: '/maintenance',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RemodelingAndRenovationsRoute =
   RemodelingAndRenovationsRouteImport.update({
     id: '/remodeling-and-renovations',
@@ -82,11 +94,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/before-after-demo': typeof BeforeAfterDemoRoute
+  '/can-we-build': typeof CanWeBuildRoute
   '/contact-us': typeof ContactUsRoute
   '/dream-bathroom': typeof DreamBathroomRoute
   '/jc-gallery': typeof JcGalleryRoute
   '/luxury-custom-builds': typeof LuxuryCustomBuildsRoute
   '/maintenance': typeof MaintenanceRoute
+  '/privacy': typeof PrivacyRoute
   '/remodeling-and-renovations': typeof RemodelingAndRenovationsRoute
   '/what-we-do': typeof WhatWeDoRoute
   '/why-us': typeof WhyUsRoute
@@ -95,11 +109,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/before-after-demo': typeof BeforeAfterDemoRoute
+  '/can-we-build': typeof CanWeBuildRoute
   '/contact-us': typeof ContactUsRoute
   '/dream-bathroom': typeof DreamBathroomRoute
   '/jc-gallery': typeof JcGalleryRoute
   '/luxury-custom-builds': typeof LuxuryCustomBuildsRoute
   '/maintenance': typeof MaintenanceRoute
+  '/privacy': typeof PrivacyRoute
   '/remodeling-and-renovations': typeof RemodelingAndRenovationsRoute
   '/what-we-do': typeof WhatWeDoRoute
   '/why-us': typeof WhyUsRoute
@@ -109,11 +125,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/before-after-demo': typeof BeforeAfterDemoRoute
+  '/can-we-build': typeof CanWeBuildRoute
   '/contact-us': typeof ContactUsRoute
   '/dream-bathroom': typeof DreamBathroomRoute
   '/jc-gallery': typeof JcGalleryRoute
   '/luxury-custom-builds': typeof LuxuryCustomBuildsRoute
   '/maintenance': typeof MaintenanceRoute
+  '/privacy': typeof PrivacyRoute
   '/remodeling-and-renovations': typeof RemodelingAndRenovationsRoute
   '/what-we-do': typeof WhatWeDoRoute
   '/why-us': typeof WhyUsRoute
@@ -124,11 +142,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/before-after-demo'
+    | '/can-we-build'
     | '/contact-us'
     | '/dream-bathroom'
     | '/jc-gallery'
     | '/luxury-custom-builds'
     | '/maintenance'
+    | '/privacy'
     | '/remodeling-and-renovations'
     | '/what-we-do'
     | '/why-us'
@@ -137,11 +157,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/before-after-demo'
+    | '/can-we-build'
     | '/contact-us'
     | '/dream-bathroom'
     | '/jc-gallery'
     | '/luxury-custom-builds'
     | '/maintenance'
+    | '/privacy'
     | '/remodeling-and-renovations'
     | '/what-we-do'
     | '/why-us'
@@ -150,11 +172,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/before-after-demo'
+    | '/can-we-build'
     | '/contact-us'
     | '/dream-bathroom'
     | '/jc-gallery'
     | '/luxury-custom-builds'
     | '/maintenance'
+    | '/privacy'
     | '/remodeling-and-renovations'
     | '/what-we-do'
     | '/why-us'
@@ -164,11 +188,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
   BeforeAfterDemoRoute: typeof BeforeAfterDemoRoute
+  CanWeBuildRoute: typeof CanWeBuildRoute
   ContactUsRoute: typeof ContactUsRoute
   DreamBathroomRoute: typeof DreamBathroomRoute
   JcGalleryRoute: typeof JcGalleryRoute
   LuxuryCustomBuildsRoute: typeof LuxuryCustomBuildsRoute
   MaintenanceRoute: typeof MaintenanceRoute
+  PrivacyRoute: typeof PrivacyRoute
   RemodelingAndRenovationsRoute: typeof RemodelingAndRenovationsRoute
   WhatWeDoRoute: typeof WhatWeDoRoute
   WhyUsRoute: typeof WhyUsRoute
@@ -195,6 +221,13 @@ declare module '@tanstack/react-router' {
       path: '/before-after-demo'
       fullPath: '/before-after-demo'
       preLoaderRoute: typeof BeforeAfterDemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/can-we-build': {
+      id: '/can-we-build'
+      path: '/can-we-build'
+      fullPath: '/can-we-build'
+      preLoaderRoute: typeof CanWeBuildRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact-us': {
@@ -232,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MaintenanceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/remodeling-and-renovations': {
       id: '/remodeling-and-renovations'
       path: '/remodeling-and-renovations'
@@ -260,11 +300,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
   BeforeAfterDemoRoute: BeforeAfterDemoRoute,
+  CanWeBuildRoute: CanWeBuildRoute,
   ContactUsRoute: ContactUsRoute,
   DreamBathroomRoute: DreamBathroomRoute,
   JcGalleryRoute: JcGalleryRoute,
   LuxuryCustomBuildsRoute: LuxuryCustomBuildsRoute,
   MaintenanceRoute: MaintenanceRoute,
+  PrivacyRoute: PrivacyRoute,
   RemodelingAndRenovationsRoute: RemodelingAndRenovationsRoute,
   WhatWeDoRoute: WhatWeDoRoute,
   WhyUsRoute: WhyUsRoute,

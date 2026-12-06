@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageBanner } from "@/components/page-banner";
 import { PortfolioFilter } from "@/components/portfolio-filter";
 import { SiteFrame } from "@/components/site-frame";
@@ -20,6 +20,13 @@ function Page() {
           for your next remodel project.
         </p>
         <PortfolioFilter initial="kitchens" />
+        <aside className="offer-callout">
+          <h2>Free buildability analysis</h2>
+          <p>Thinking about a remodel or addition? See the factors that usually shape the work. No email needed to try it.</p>
+          <Link className="btn" to="/can-we-build">
+            Start the free analysis
+          </Link>
+        </aside>
       </div>
     </SiteFrame>
   );
